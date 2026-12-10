@@ -16,6 +16,13 @@
      "design"  -> your graphic design work.  Button opens WhatsApp "Request a Design".
      "event"   -> an event or wedding flyer. Button goes to the Events page.
 
+   SEASON SLIDES (Christmas etc.)
+     type: "season"  -> a greeting card with a festive picture drawn in code (no image needed).
+     Any slide can have  from: "2026-12-15"  and  until: "2027-01-05"  (year-month-day).
+     The slide shows ONLY between those two dates (both days included) and
+     disappears by itself afterwards. You never have to delete it.
+     Slides without from / until always show.
+
    Do NOT run the code-scrambling (obfuscator) command on this file,
    or you will not be able to read or edit it again.
    ===================================================================== */
@@ -24,6 +31,18 @@
 window.WHATSAPP_NUMBER = "2349015045558";
 
 window.HERO_SLIDES = [
+
+  /* ---------- SEASON SLIDE: CHRISTMAS GREETING (shows 15 Dec 2026 -> 5 Jan 2027, then vanishes by itself) ---------- */
+  {
+    type: "season",
+    from: "2026-12-15",
+    until: "2027-01-05",
+    tag: "SEASON'S GREETINGS",
+    title: "Merry Christmas from all of us at IUEX Globe.Net",
+    text: "Thank you for being part of our community this year. We wish you and your loved ones joy, peace, and a prosperous New Year.",
+    signName: "Emmanuel Uchenna IFeanyichukwu",
+    signRole: "Founder"
+  },
 
   /* ---------- SLIDE 1: A GADGET (laptop) ---------- */
   {

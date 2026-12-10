@@ -8,16 +8,16 @@
 const newsData = [
   {
     category: "product",
-    title: "ELink Launching December 2026",
-    description: "ELink, our professional networking and job ecosystem app, is set to launch in December 2026. We'll get in touch with you here for any further information, changes, or launch postponements.",
-    date: "Updated: Jul 2026",
+    title: "ELink Is Getting Bigger: New Launch, December 2027",
+    description: "We're making ELink much bigger than we first planned, and that takes more time. Instead of rushing it out this December, we are moving the launch to December 2027 so it arrives built properly. Thank you for your patience and support. We'll keep you updated here on every step.",
+    date: "Updated: Dec 2026",
     icon: "images/Logo/Elink logo without name.png"
   },
   {
     category: "product",
-    title: "ERoute Launching Early 2027",
-    description: "ERoute, our smart travel and booking platform, is scheduled to launch in early 2027. We'll get in touch with you here for any further information, changes, or launch postponements.",
-    date: "Updated: Jul 2026",
+    title: "ERoute: Launch Date to Be Announced",
+    description: "ERoute, our smart travel and booking platform, will follow ELink. We'll announce its launch date here as soon as it is confirmed. Join the waitlist and you'll hear it first.",
+    date: "Updated: Dec 2026",
     icon: "images/Logo/Eroute logo without name.png"
   },
   {

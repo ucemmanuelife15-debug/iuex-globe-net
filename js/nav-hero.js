@@ -117,12 +117,73 @@
     return a;
   }
 
+  // A slide with  from: "YYYY-MM-DD"  and/or  until: "YYYY-MM-DD"  only shows between
+  // those days (both included, using the visitor's own date) and vanishes by itself.
+  function inWindow(s) {
+    if (!s.from && !s.until) return true;
+    var d = new Date();
+    var m = d.getMonth() + 1, day = d.getDate();
+    var today = d.getFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (day < 10 ? "0" : "") + day;
+    if (s.from && today < s.from) return false;
+    if (s.until && today > s.until) return false;
+    return true;
+  }
+
+  // The festive picture is drawn in code (brand blue + green + gold), so no image file is needed.
+  var SEASON_ART =
+    '<svg viewBox="0 0 460 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Christmas tree with stars and snow" xmlns="http://www.w3.org/2000/svg">' +
+    '<defs>' +
+      '<linearGradient id="sg-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#06305f"/><stop offset="0.6" stop-color="#0B4F9C"/><stop offset="1" stop-color="#12A8F5"/></linearGradient>' +
+      '<linearGradient id="sg-tree" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2fd877"/><stop offset="1" stop-color="#128a46"/></linearGradient>' +
+      '<radialGradient id="sg-glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ffe9a8" stop-opacity="0.9"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>' +
+    '</defs>' +
+    '<rect width="460" height="400" fill="url(#sg-sky)"/>' +
+    '<circle cx="230" cy="92" r="70" fill="url(#sg-glow)"/>' +
+    '<g fill="#fff" opacity=".85"><circle cx="48" cy="52" r="1.8"/><circle cx="110" cy="30" r="1.3"/><circle cx="392" cy="44" r="1.8"/><circle cx="338" cy="86" r="1.2"/><circle cx="72" cy="130" r="1.4"/><circle cx="420" cy="140" r="1.4"/><circle cx="160" cy="70" r="1.1"/></g>' +
+    '<g fill="#F5C451"><path d="M60 96l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path d="M400 90l2.4 5.6 5.6 2.4-5.6 2.4-2.4 5.6-2.4-5.6-5.6-2.4 5.6-2.4z"/></g>' +
+    '<path d="M-10 332 Q120 296 230 322 T470 306 V410 H-10z" fill="#e8f2fd"/>' +
+    '<path d="M-10 356 Q150 326 260 348 T470 340 V410 H-10z" fill="#fff"/>' +
+    '<rect x="215" y="318" width="30" height="34" rx="3" fill="#7a4a24"/>' +
+    '<path d="M230 148 L318 262 H142 Z" fill="url(#sg-tree)"/>' +
+    '<path d="M230 190 L336 296 H124 Z" fill="url(#sg-tree)" opacity=".96"/>' +
+    '<path d="M230 232 L354 328 H106 Z" fill="url(#sg-tree)" opacity=".92"/>' +
+    '<path d="M230 148 L318 262 H230 Z M230 190 L336 296 H230 Z M230 232 L354 328 H230 Z" fill="#000" opacity=".08"/>' +
+    '<path d="M168 260 Q230 276 292 260" stroke="#F5C451" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-dasharray="1 7"/>' +
+    '<path d="M150 296 Q230 316 310 296" stroke="#F5C451" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-dasharray="1 7"/>' +
+    '<g><circle cx="196" cy="240" r="7" fill="#F5C451"/><circle cx="266" cy="226" r="6" fill="#fff"/><circle cx="230" cy="276" r="7.5" fill="#12A8F5"/><circle cx="172" cy="306" r="7" fill="#fff"/><circle cx="288" cy="304" r="7" fill="#F5C451"/><circle cx="226" cy="178" r="5" fill="#12A8F5"/><circle cx="250" cy="206" r="5" fill="#F5C451"/></g>' +
+    '<path d="M230 120l8.8 18.4 20 2.6-14.8 13.8 3.8 20-17.8-10-17.8 10 3.8-20-14.8-13.8 20-2.6z" fill="#F5C451"/>' +
+    '<g class="season-snow" fill="#fff">' +
+      '<circle cx="30" cy="40" r="3"/><circle cx="96" cy="110" r="2.4"/><circle cx="150" cy="30" r="2.8"/><circle cx="200" cy="78" r="2"/><circle cx="300" cy="50" r="2.8"/><circle cx="352" cy="120" r="2.4"/><circle cx="420" cy="70" r="3"/><circle cx="60" cy="200" r="2.4"/><circle cx="410" cy="210" r="2.6"/><circle cx="120" cy="250" r="2"/><circle cx="350" cy="260" r="2.2"/><circle cx="440" cy="290" r="2"/><circle cx="24" cy="300" r="2.2"/>' +
+    '</g>' +
+    '</svg>';
+
+  function buildSeasonSlide(s) {
+    var slide = el("article", "hero-slide season-slide");
+    var media = el("div", "slide-media season-art");
+    media.innerHTML = SEASON_ART;
+    slide.appendChild(media);
+
+    var body = el("div", "slide-body");
+    body.appendChild(el("span", "slide-tag season-tag", s.tag || "SEASON'S GREETINGS"));
+    body.appendChild(el("h2", null, s.title || ""));
+    if (s.text) body.appendChild(el("p", null, s.text));
+    if (s.signName) {
+      var sign = el("div", "season-sign");
+      sign.appendChild(el("span", "season-sign-name", s.signName));
+      if (s.signRole) sign.appendChild(el("span", "season-sign-role", s.signRole));
+      body.appendChild(sign);
+    }
+    slide.appendChild(body);
+    return slide;
+  }
+
   function buildSlides(slider) {
     var box = slider.querySelector("#heroSlides");
-    var data = window.HERO_SLIDES;
-    if (!box || !data || !data.length) { slider.style.display = "none"; return; }
+    var data = (window.HERO_SLIDES || []).filter(inWindow);
+    if (!box || !data.length) { slider.style.display = "none"; return; }
 
     data.forEach(function (s, i) {
+      if (s.type === "season") { box.appendChild(buildSeasonSlide(s)); return; }
       var t = TYPES[s.type] || TYPES.gadget;
       var kind = TYPES[s.type] ? s.type : "gadget";
       var link = s.link || (kind === "design" ? whatsappLink() : t.link);
