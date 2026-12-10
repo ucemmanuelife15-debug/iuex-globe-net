@@ -393,9 +393,18 @@
     .footer-desc{
         max-width:100%;
     }
+    /* mobile: founder on top, copyright in the middle, powered-by last */
     .footer-bottom{
-        flex-direction:column;
+        grid-template-columns:1fr;
+        justify-items:center;
         text-align:center;
+        gap:14px;
+    }
+    .footer-founder,
+    .footer-copy,
+    .footer-powered{
+        text-align:center;
+        align-items:center;
     }
 }
 

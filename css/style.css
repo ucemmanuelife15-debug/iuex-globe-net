@@ -1680,16 +1680,23 @@ ul{
 .footer-bottom{
     width:90%;
     max-width:1300px;
-    margin:45px auto 0;
+    margin:45px auto 55px;
     padding-top:20px;
     border-top:1px solid rgba(255,255,255,.08);
-    display:flex;
-    justify-content:space-between;
-    flex-wrap:wrap;
-    gap:10px;
+    display:grid;
+    grid-template-columns:1fr auto 1fr;
+    align-items:center;
+    gap:10px 20px;
     font-size:.92rem;
     color:#9fb3d6;
 }
+
+/* desktop: founder left, copyright middle, powered-by right */
+.footer-founder{ text-align:left; display:flex; flex-direction:column; gap:2px; }
+.footer-founder .founder-role{ font-size:.75rem; letter-spacing:.08em; text-transform:uppercase; color:#12A8F5; font-weight:700; }
+.footer-founder .founder-name{ color:#fff; font-weight:600; }
+.footer-copy{ text-align:center; }
+.footer-powered{ text-align:right; }
 .legal-page{
     min-height: 100vh;
     background: #f4f7fb;
