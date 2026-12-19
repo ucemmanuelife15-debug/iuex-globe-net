@@ -16,7 +16,7 @@ html{
 }
 body{
     font-family:Arial, Helvetica, sans-serif;
-    background:var(--white);
+    background:var(--light-gray);
     color:var(--charcoal);
     overflow-x:hidden;
     padding-top: 100px;
@@ -328,7 +328,7 @@ ul{
 =========================== */
 
 .news-ticker{
-    background-color: var(--primary-color, #0b3d91);
+    background-color: var(--charcoal, #12233d);
     color: #fff;
     overflow: hidden;
     width: 100%;
@@ -882,6 +882,128 @@ ul{
 
     background:#f7fbff;
 
+}
+
+/* ===========================
+   STORE SECTION
+=========================== */
+
+.store{
+    width:90%;
+    max-width:1400px;
+    margin:120px auto;
+}
+
+.store-header{
+    text-align:center;
+    max-width:850px;
+    margin:0 auto 70px;
+}
+
+.section-tag{
+    display:inline-block;
+    padding:8px 18px;
+    border-radius:30px;
+    background:rgba(11,79,156,.08);
+    color:var(--primary-blue);
+    font-size:.85rem;
+    font-weight:700;
+    letter-spacing:.08em;
+}
+
+.store-header h2{
+    font-size:2.7rem;
+    color:var(--primary-blue);
+    margin:18px 0;
+}
+
+.store-header p{
+    font-size:1.05rem;
+    line-height:1.9;
+    color:var(--charcoal);
+}
+
+/* ---- Store section on the home page ---- */
+.store-banner{
+    max-width:1100px;
+    margin:0 auto 36px;
+    border-radius:24px;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+.store-banner img{
+    width:100%;
+    height:auto;
+    display:block;
+}
+
+.store-showcase{
+    display:grid;
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    gap:32px;
+    max-width:1100px;
+    margin:0 auto;
+}
+
+.showcase-card{
+    background:var(--white);
+    border-radius:24px;
+    padding:22px;
+    text-align:center;
+    display:flex;
+    flex-direction:column;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+    border:1px solid rgba(0,0,0,.04);
+}
+
+.showcase-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    margin-bottom:22px;
+}
+
+/* the pictures fill their cell and grow with the screen */
+.showcase-grid img{
+    width:100%;
+    height:auto;
+    aspect-ratio:1 / 1;
+    object-fit:cover;
+    border-radius:16px;
+}
+
+.showcase-card h3{
+    font-size:1.25rem;
+    color:var(--primary-blue);
+    margin-bottom:10px;
+    line-height:1.35;
+}
+
+.showcase-card p{
+    font-size:.97rem;
+    line-height:1.7;
+    color:var(--charcoal);
+    margin-bottom:22px;
+    flex:1;
+}
+
+.showcase-card .learn-btn{
+    align-self:center;
+}
+
+.learn-btn{
+    display:inline-block;
+    padding:14px 30px;
+    border-radius:12px;
+    background:var(--primary-blue);
+    color:var(--white);
+    font-weight:600;
+    transition:.3s ease;
+}
+
+.learn-btn:hover{
+    background:var(--electric-blue);
+    transform:translateY(-2px);
 }
 /* ===========================
    PRODUCTS SECTION
@@ -2414,4 +2536,62 @@ ul{
 
 .mobile-page-breadcrumb{
     display:none;
+}
+
+/* ===========================
+   ABOUT PICTURE + SERVICES PICTURE
+   (both grow with the width of the screen)
+=========================== */
+
+.about-photo img{
+    width:100%;
+    height:auto;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,.10);
+}
+.about-photo{ margin-bottom:26px; }
+
+/* desktop: words on the left, a big picture on the right */
+@media (min-width:769px){
+    .about-content{
+        display:grid;
+        grid-template-columns:minmax(0, 1fr) minmax(0, 1.1fr);
+        column-gap:60px;
+        align-items:center;
+    }
+    .about-content > *{ grid-column:1; }
+    .about-content > .section-tag,
+    .about-content > .learn-btn{ justify-self:start; }
+    .about-content > .about-photo{
+        grid-column:2;
+        grid-row:1 / span 5;
+        margin:0;
+    }
+}
+
+.services-banner{
+    max-width:1100px;
+    margin:0 auto 50px;
+    border-radius:24px;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,0,0,.10);
+}
+.services-banner img{
+    width:100%;
+    height:auto;
+    display:block;
+    /* wide frame: the picture fills the full width and is trimmed top and bottom,
+       so a tall photo never becomes a huge page-long picture */
+    aspect-ratio:16 / 7;
+    object-fit:cover;
+    object-position:center 40%;
+}
+
+@media (max-width:768px){
+    .store-header{ margin-bottom:36px; }
+    .store-header h2{ font-size:1.9rem; }
+    .store-showcase{ grid-template-columns:1fr; gap:22px; }
+    .showcase-card{ padding:16px; }
+    .services-banner{ margin-bottom:34px; border-radius:18px; }
+    .services-banner img{ aspect-ratio:4 / 3; }
 }

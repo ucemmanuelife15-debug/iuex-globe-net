@@ -106,6 +106,7 @@
   };
 
   function whatsappLink() {
+    if (window.DESIGN_WHATSAPP_LINK) return window.DESIGN_WHATSAPP_LINK;
     var msg = "Hello IUEX Globe.Net, I would like to request a graphic design.";
     return "https://wa.me/" + (window.WHATSAPP_NUMBER || "") + "?text=" + encodeURIComponent(msg);
   }
@@ -160,7 +161,28 @@
   function buildSeasonSlide(s) {
     var slide = el("article", "hero-slide season-slide");
     var media = el("div", "slide-media season-art");
-    media.innerHTML = SEASON_ART;
+    if (s.image) {
+      // your own picture; if it cannot load, the drawn tree is shown instead
+      media.className = "slide-media season-photo";
+      // a soft blurred copy of the picture fills the empty sides
+      var back = document.createElement("img");
+      back.className = "season-bg";
+      back.src = s.image;
+      back.alt = "";
+      back.setAttribute("aria-hidden", "true");
+      media.appendChild(back);
+      var pic = document.createElement("img");
+      pic.src = s.image;
+      pic.alt = s.alt || s.title || "";
+      pic.addEventListener("error", function () {
+        media.className = "slide-media season-art";
+        media.removeAttribute("style");
+        media.innerHTML = SEASON_ART;
+      });
+      media.appendChild(pic);
+    } else {
+      media.innerHTML = SEASON_ART;
+    }
     slide.appendChild(media);
 
     var body = el("div", "slide-body");
@@ -243,6 +265,16 @@
 
       slide.appendChild(body);
       box.appendChild(slide);
+    });
+  }
+
+  // Graphic Design buttons that carry  data-design-link  open the WhatsApp group
+  // (set in js/hero-slides.js as window.DESIGN_WHATSAPP_LINK).
+  if (window.DESIGN_WHATSAPP_LINK) {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-design-link]"), function (a) {
+      a.href = window.DESIGN_WHATSAPP_LINK;
+      a.target = "_blank";
+      a.rel = "noopener";
     });
   }
 

@@ -133,31 +133,39 @@ var PRODUCTS = [
   { cat: "Laptop", name: "Dell Latitude 5310", img: "1 (2).jpg", price: "Message for price", specs: [
       "Processor: Intel Core i5, 10th Gen", "Memory: 16GB RAM", "Storage: 256GB SSD", "Display: Touchscreen" ] },
 
-  { cat: "Laptop", name: "HP EliteBook Folio 1030 G3", img: "2.jpg", price: "Message for price", specs: [
+      { cat: "Smart Phone",  name: "Apple Phone", img: "images/Icons/gadget-phone.jpg", price: "Message for price",
+       }, 
+      { cat: "Smart Watch", name: "Smart Watch", img: "images/Icons/gadget-watch.jpg", price: "Message for price",
+       }, 
+      { cat: "Laptop", name: "HP EliteBook Folio 1030 G3", img: "2.jpg", price: "Message for price", specs: [
       "Processor: Intel Core i7, 6th Gen", "Memory: 8GB RAM", "Storage: 256GB SSD", "Extras: Backlit keyboard, webcam & fingerprint sensor" ] },
 
-  { cat: "Laptop", name: "HP EliteBook 840 G8", img: "3.jpg", price: "Message for price", specs: [
+      { cat: "Laptop", name: "HP EliteBook 840 G8", img: "3.jpg", price: "Message for price", specs: [
       "Processor: Intel Core i7, 11th Gen", "Memory: 32GB RAM", "Storage: 256GB SSD", "Extras: Backlit keyboard & fingerprint sensor" ] },
 
-  { cat: "Laptop", name: "HP EliteBook 840 G5", img: "4.jpg", price: "Message for price", specs: [
+      { cat: "Smart HeadPhone", name: "HeadPhone", img: "images/Icons/gadget-headphones.jpg", price: "Message for price",
+       }, 
+      { cat: "Laptop", name: "HP EliteBook 840 G5", img: "4.jpg", price: "Message for price", specs: [
       "Processor: Intel Core i5, 8th Gen", "Memory: 8GB RAM", "Storage: 256GB SSD", "Extras: Backlit keyboard, webcam & fingerprint sensor" ] },
 
-  { cat: "Laptop", name: "HP EliteBook 1040 G8", img: "5.jpg", price: "Message for price", specs: [
+      { cat: "Laptop", name: "HP EliteBook 1040 G8", img: "5.jpg", price: "Message for price", specs: [
       "Processor: Intel Core i7, 11th Gen", "Memory: 16GB RAM", "Storage: 256GB SSD", "Graphics: 8GB Intel Iris Xe (dedicated)", "Extras: Backlit keyboard, webcam & fingerprint sensor" ] },
-
-  { cat: "Laptop", name: "HP EliteBook 840 G7", img: "6.jpg", price: "Message for price", specs: [
+       
+      { cat: "Smart Gadget", name: "Smart Gadget", img: "images/Icons/bento-gadgets.jpg", price: "Message for price",
+       }, 
+      { cat: "Laptop", name: "HP EliteBook 840 G7", img: "6.jpg", price: "Message for price", specs: [
       "Processor: Intel Core i5, 10th Gen", "Memory: 16GB RAM", "Storage: 256GB SSD" ] },
 
-  { cat: "Laptop", name: "Dell Latitude 5320", img: "7.jpg", price: "Message for price", specs: [
+      { cat: "Laptop", name: "Dell Latitude 5320", img: "7.jpg", price: "Message for price", specs: [
       "Processor: Intel Core i7, 11th Gen", "Memory: 16GB RAM", "Storage: 256GB SSD" ] },
 
-  { cat: "Laptop", name: "HP EliteBook 830 G6 x360", img: "8.jpg", price: "Message for price", specs: [
+      { cat: "Laptop", name: "HP EliteBook 830 G6 x360", img: "8.jpg", price: "Message for price", specs: [
       "Processor: Intel Core i5, 8th Gen", "Memory: 16GB RAM", "Storage: 256GB SSD", "Display: Touchscreen" ] },
 
-  { cat: "Laptop", name: "HP EliteBook 1040 G8 x360", img: "9.jpg", price: "Message for price", specs: [
+      { cat: "Laptop", name: "HP EliteBook 1040 G8 x360", img: "9.jpg", price: "Message for price", specs: [
       "Processor: Intel Core i7, 11th Gen", "Memory: 16GB RAM", "Storage: 512GB SSD", "Extras: Face ID, backlit keyboard & fingerprint sensor" ] },
 
-  { cat: "Laptop", name: "HP EliteBook 1040 G8", img: "images/Hero/Store.JPG.jpg", price: "Message for price", specs: [
+      { cat: "Laptop", name: "HP EliteBook 1040 G8", img: "images/Hero/Store.JPG.jpg", price: "Message for price", specs: [
       "Processor: Intel Core i7, 11th Gen", "Memory: 16GB RAM", "Storage: 256GB SSD", "Graphics: Intel Iris Xe", "Extras: Backlit keyboard, webcam, touchscreen & fingerprint sensor" ] }
 ];
 
@@ -179,6 +187,7 @@ function specHtml(line) {
 }
 
 function card(p) {
+  p.name = p.name || p.cat;
   var msg = encodeURIComponent("Hello IUEX Globe.Net, I'm interested in " + p.name + ".");
   return '<article class="card">' +
     '<div class="card-img"><img src="' + encodeURI(p.img.indexOf("/") > -1 ? p.img : IMG_FOLDER + p.img) + '" alt="' + esc(p.name) + '" loading="lazy" onerror="imgFix(this)"></div>' +

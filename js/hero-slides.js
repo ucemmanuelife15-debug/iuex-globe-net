@@ -11,13 +11,14 @@
    HOW TO REMOVE A SLIDE:  delete its whole block { ... },
    HOW TO CHANGE A PICTURE: change the  image:  line to the new file name.
 
-   THE 3 KINDS OF SLIDE
+   THE KINDS OF SLIDE
      "gadget"  -> a laptop / phone / smart device. Button goes to the Store page.
-     "design"  -> your graphic design work.  Button opens WhatsApp "Request a Design".
-     "event"   -> an event or wedding flyer. Button goes to the Events page.
+     "design"  -> your graphic design work.  Button opens your WhatsApp design group.
+     "season"  -> a greeting card (see below).
 
    SEASON SLIDES (Christmas etc.)
-     type: "season"  -> a greeting card with a festive picture drawn in code (no image needed).
+     type: "season"  -> a greeting card. Add  image: "images/..."  to use your own picture;
+                        with no image (or if the picture is missing) a festive tree drawn in code is shown.
      Any slide can have  from: "2026-12-15"  and  until: "2027-01-05"  (year-month-day).
      The slide shows ONLY between those two dates (both days included) and
      disappears by itself afterwards. You never have to delete it.
@@ -30,11 +31,18 @@
 // The WhatsApp number used by the "Request a Design" button (no + and no spaces)
 window.WHATSAPP_NUMBER = "2349015045558";
 
+// PASTE YOUR WHATSAPP GROUP INVITE LINK for graphic design between the quotes,
+// e.g. "https://chat.whatsapp.com/AbCdEf123456".
+// Every Graphic Design button on the home page (slide, chip and Store section)
+// will then open that group. While it is empty they message your number instead.
+window.DESIGN_WHATSAPP_LINK = "";
+
 window.HERO_SLIDES = [
 
   /* ---------- SEASON SLIDE: CHRISTMAS GREETING (shows 15 Dec 2026 -> 5 Jan 2027, then vanishes by itself) ---------- */
   {
     type: "season",
+    image: "images/Icons/7c9acbd6706116b303f68bab65992346.jpg",
     from: "2026-12-15",
     until: "2027-01-05",
     tag: "SEASON'S GREETINGS",
@@ -60,17 +68,10 @@ window.HERO_SLIDES = [
     ]
   },
 
-  /* ---------- SLIDE 2: AN EVENT FLYER ---------- */
-  {
-    type: "event",
-    image: "images/Hero/events.PNG.png",        // <- put e.g. "images/Hero/flyer-wedding-1.jpg" here
-    title: "Plan your wedding or ceremony with us",
-    text: "From traditional and white weddings to birthdays and corporate events, book us and we help you plan, decorate and deliver a day to remember."
-  },
-  /* ---------- SLIDE 3: YOUR GRAPHIC DESIGN WORK ---------- */
+  /* ---------- SLIDE 2: YOUR GRAPHIC DESIGN WORK ---------- */
  {
     type: "design",
-    image: "images/Hero/Graphic.PNG.png",         // <- put e.g. "images/Hero/my-design-1.jpg" here
+    image: "images/Icons/design-system.jpg",         // <- put e.g. "images/Hero/my-design-1.jpg" here
     title: "Designs that make your brand stand out",
     text: "Logos, flyers, brand kits, social media posts and more, designed in-house by our own team, so you deal with one person from idea to final file."
   }

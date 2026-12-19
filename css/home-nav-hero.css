@@ -3,12 +3,12 @@
    Load this file LAST (after responsive.css and animations.css).
    Brand colours used:
      normal menu colour  -> --primary-blue  (#0B4F9C)
-     current-page colour -> green           (#15803D on a soft green pill)
+     current-page colour -> --charcoal-black (#222831)
    ===================================================================== */
 
 :root{
     --nav-normal: var(--primary-blue, #0B4F9C);
-    --nav-current-text: #15803D;
+    --nav-current-text: #222831;
     --nav-current-bg: rgba(34, 197, 94, 0.18);
 }
 
@@ -434,6 +434,7 @@
     padding-top: 14px;
     border-top: 2px solid #F5C451;
     max-width: 320px;
+    margin-bottom: 8px;
 }
 .season-sign-name{ font-weight: 700; color: var(--primary-blue, #0B4F9C); font-size: 1rem; }
 .season-sign-role{ font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: #55556b; font-weight: 600; }
@@ -445,4 +446,32 @@
 }
 @media (prefers-reduced-motion: reduce){
     .season-snow circle{ animation: none; }
+}
+
+/* season slide with your own (tall) picture: the whole picture is shown,
+   on a soft blurred copy of itself, so nothing is cropped */
+.season-photo{
+    position: relative;
+    background: #0B4F9C;
+    aspect-ratio: 4 / 5;
+    max-height: 560px;
+}
+.season-photo{ overflow: hidden; }
+.season-photo img.season-bg{
+    position: absolute;
+    inset: -24px;
+    width: calc(100% + 48px);
+    height: calc(100% + 48px);
+    object-fit: cover;
+    filter: blur(18px) brightness(.92);
+}
+.season-photo img:not(.season-bg){
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+@media (max-width: 768px){
+    .season-photo{ max-height: none; }
 }
