@@ -12,7 +12,7 @@
   var spyEls = Array.prototype.slice.call(document.querySelectorAll("[data-spy]"));
   var navLinks = Array.prototype.slice.call(document.querySelectorAll("[data-nav]"));
   var moreToggle = document.querySelector(".more-toggle");
-  var moreKeys = ["about", "news", "reviews"]; // the items that live inside "More"
+  var moreKeys = ["about", "values", "news", "reviews"]; // the items that live inside "More"
 
   function setCurrent(keys) {
     var showMore = false;
@@ -259,7 +259,9 @@
         if (words) body.appendChild(el("p", null, words));
       }
 
-      var btn = makeLink("primary-btn slide-btn", link);
+      // button colour by slide kind (brand colours only): gadget = charcoal, design = green, others = blue
+      var btnColour = (s.type === "gadget") ? " btn-dark" : (s.type === "design") ? " btn-green" : "";
+      var btn = makeLink("primary-btn slide-btn" + btnColour, link);
       btn.textContent = s.button || t.button;
       body.appendChild(btn);
 
