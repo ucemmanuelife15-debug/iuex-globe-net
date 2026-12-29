@@ -92,6 +92,11 @@
   /* ---------- site header (same look as the home page) ---------- */
   .site-header { background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.08); position: sticky; top: 0; z-index: 900; }
   .site-header-in { max-width: 1180px; margin: 0 auto; padding: 10px 14px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .back-pill { text-decoration: none; color: #0B4F9C; font-weight: 700; font-size: .85rem; border: 1.5px solid #0B4F9C; padding: 7px 14px;
+    border-radius: 999px; flex-shrink: 0; }
+  .back-pill:hover { background: #0B4F9C; color: #fff; }
+  .back-row { max-width: 1180px; margin: 0 auto; padding: 12px 14px 0; }
+  .back-pill { display: inline-block; }
   .brand { display: flex; align-items: center; gap: 8px; text-decoration: none; color: #0B4F9C; flex-shrink: 0; }
   .brand img { width: 40px; height: 40px; object-fit: contain; }
   .brand b { display: block; font-size: .95rem; line-height: 1.1; }
@@ -108,7 +113,8 @@
   .cart-count { background: #22C55E; color: #222831; border-radius: 999px; min-width: 20px; height: 20px; font-size: 11px; font-weight: 800;
     display: inline-flex; align-items: center; justify-content: center; padding: 0 5px; }
   @media (max-width: 700px) {
-    .site-header-in { gap: 8px; }
+    .site-header-in { gap: 8px; flex-wrap: nowrap; justify-content: space-between; }
+    .cart-btn { padding: 8px 12px; }
     .site-nav { order: 3; width: 100%; margin-left: 0; }
     .cart-btn { margin-left: auto; }
   }
@@ -158,8 +164,18 @@
     border-radius: 999px; font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none; transition: all .3s ease; z-index: 1100; }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+  /* ---------- floating WhatsApp button ---------- */
+  .whatsapp-help { position: fixed; right: 16px; bottom: 16px; z-index: 900; background: #25D366; color: #fff; font-weight: 700; font-size: 14px;
+    padding: 12px 18px; border-radius: 50px; text-decoration: none; box-shadow: 0 10px 25px rgba(37,211,102,.35); }
+  .whatsapp-help:hover { transform: translateY(-3px); }
+
+  /* ---------- "already in your cart" state on a card ---------- */
+  .card.in-cart { box-shadow: 0 0 0 2px #22C55E, 0 2px 10px rgba(11,79,156,.08); }
+  .in-cart-tag { display: none; background: #22C55E; color: #222831; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 999px; align-self: flex-start; }
+  .card.in-cart .in-cart-tag { display: inline-block; }
+
   /* ---------- footer ---------- */
-  .site-footer { background: #222831; color: #cfd6e3; margin-top: 50px; padding: 36px 18px 18px; }
+  .site-footer { background: #222831; color: #cfd6e3; margin-top: 50px; padding: 22px 18px; }
   .footer-in { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 28px; }
   .site-footer h4 { color: #fff; font-size: .95rem; margin-bottom: 10px; }
   .site-footer p, .site-footer li { font-size: 13px; line-height: 1.7; }
@@ -169,7 +185,7 @@
   .footer-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
   .footer-brand img { width: 42px; height: 42px; border-radius: 8px; object-fit: cover; }
   .footer-brand b { color: #fff; font-size: 1rem; }
-  .footer-bottom { max-width: 1180px; margin: 26px auto 0; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.12);
+  .footer-bottom { max-width: 1180px; margin: 0 auto;
     text-align: center; font-size: 12px; line-height: 1.8; color: #9aa6ba; }
   @media (max-width: 700px) { .footer-in { grid-template-columns: 1fr; gap: 20px; } }
 </style>
@@ -182,20 +198,16 @@
       <img src="images/Logo/MB Logo without name.png" alt="IUEX Globe.Net Logo">
       <span><b>IUEX Globe.Net</b><small>Shaping the Future Through Technology</small></span>
     </a>
-    <nav class="site-nav">
-      <a href="index.html">Home</a>
-      <a href="products.html">Products</a>
-      <a href="courses.html">Academy</a>
-      <a href="store.html" class="here">Store</a>
-      <a href="game.html">Game</a>
-      <a href="community.html">Community</a>
-    </nav>
     <button type="button" class="cart-btn" id="cartOpen" aria-label="Open your cart">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
       Cart <span class="cart-count" id="cartCount">0</span>
     </button>
   </div>
 </header>
+
+<div class="back-row">
+  <a href="index.html" class="back-pill" onclick="if (document.referrer.indexOf(location.host) > -1) { history.back(); return false; }">&larr; Back</a>
+</div>
 
 <div class="wrap">
 
@@ -210,7 +222,6 @@
     <input type="search" id="q" placeholder="Search laptop, phone, printer..." autocomplete="off">
   </div>
   <div class="chips" id="chips"></div>
-  <div class="count" id="count"></div>
 
   <div class="grid" id="grid"></div>
 </div>
@@ -236,37 +247,16 @@
 
 <!-- ===================== FOOTER ===================== -->
 <footer class="site-footer">
-  <div class="footer-in">
-    <div>
-      <div class="footer-brand">
-        <img src="images/Logo/MB logo with bg2.jpeg" alt="IUEX Globe.Net Logo">
-        <b>IUEX Globe.Net</b>
-      </div>
-      <p>A technology company and coding education platform. Quality laptops and smartphones, graphic design, apps and tech training.</p>
-    </div>
-    <div>
-      <h4>Quick Links</h4>
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About Us</a></li>
-        <li><a href="products.html">Products</a></li>
-        <li><a href="courses.html">Academy</a></li>
-        <li><a href="terms.html">Terms</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4>Contact</h4>
-      <p>Enugu State, Nigeria</p>
-      <p>Email: info@iuexglobe.net</p>
-      <p>Phone: +234 901 504 5558</p>
-    </div>
-  </div>
   <div class="footer-bottom">
     <div>Founder: Emmanuel Uchenna IFeanyichukwu</div>
     <div>&copy; 2026 IUEX Globe.Net. All rights reserved.</div>
     <div>Powered by IUEX Globe.Net</div>
   </div>
 </footer>
+
+<!-- floating WhatsApp help button (same as the home page) -->
+<a href="https://wa.me/2349015045558?text=Hello%20IUEX%20Globe.Net%2C%20I%20need%20some%20help." class="whatsapp-help" onclick="return gateClick(event, this)">Need Help? <span>...</span></a>
+<script src="js/auth-gate.js"></script>
 
 <script>
 /* =====================================================================
@@ -327,7 +317,6 @@ var PRODUCTS = [
 var grid = document.getElementById("grid");
 var q = document.getElementById("q");
 var chipsBox = document.getElementById("chips");
-var countEl = document.getElementById("count");
 var activeCat = "All";
 
 function esc(s) {
@@ -348,6 +337,7 @@ function card(p) {
   return '<article class="card">' +
     '<div class="card-img"><img src="' + encodeURI(imgPath(p)) + '" alt="' + esc(p.name) + '" loading="lazy" onerror="imgFix(this)"></div>' +
     '<div class="card-body">' +
+      '<span class="in-cart-tag">&#10003; In your cart</span>' +
       '<span class="cat">' + esc(p.cat) + '</span>' +
       '<h2>' + esc(p.name) + '</h2>' +
       '<span class="price">' + esc(p.price) + '</span>' +
@@ -377,7 +367,7 @@ function render() {
   } else {
     grid.innerHTML = list.map(card).join("");
   }
-  countEl.textContent = list.length + " item" + (list.length === 1 ? "" : "s") + " found";
+  if (typeof markAdded === "function" && typeof cart !== "undefined") markAdded();
 }
 
 function buildChips() {
@@ -428,6 +418,7 @@ function sendGuestToSignup(what) {
   window.location.href = "signup.html";
 }
 document.addEventListener("click", function (e) {
+  if (e.defaultPrevented) return;   // the floating button's gateClick already handled it
   var a = e.target.closest ? e.target.closest('a[href^="https://wa.me"]') : null;
   if (!a) return;
   if (isLoggedIn()) return;
@@ -479,7 +470,24 @@ function removeItem(key) {
   renderCart();
 }
 
+function markAdded() {
+  Array.prototype.forEach.call(document.querySelectorAll(".add-btn"), function (b) {
+    var item = cart.filter(function (i) { return i.key === b.getAttribute("data-key"); })[0];
+    var cardEl = b.closest(".card");
+    if (item) {
+      b.textContent = "\u2713 Added (" + item.qty + ") \u2013 Add more";
+      b.classList.add("added");
+      cardEl.classList.add("in-cart");
+    } else {
+      b.textContent = "Add to Cart";
+      b.classList.remove("added");
+      cardEl.classList.remove("in-cart");
+    }
+  });
+}
+
 function renderCart() {
+  markAdded();
   document.getElementById("cartCount").textContent = cartTotal();
   var box = document.getElementById("cartItems");
   var sendBtn = document.getElementById("cartSend");
