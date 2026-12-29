@@ -88,20 +88,121 @@
     .card-body h2 { font-size: .95rem; }
     .specs li { font-size: 11.5px; }
   }
+
+  /* ---------- site header (same look as the home page) ---------- */
+  .site-header { background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.08); position: sticky; top: 0; z-index: 900; }
+  .site-header-in { max-width: 1180px; margin: 0 auto; padding: 10px 14px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 8px; text-decoration: none; color: #0B4F9C; flex-shrink: 0; }
+  .brand img { width: 40px; height: 40px; object-fit: contain; }
+  .brand b { display: block; font-size: .95rem; line-height: 1.1; }
+  .brand small { display: block; font-size: .6rem; color: #55556b; }
+  .site-nav { display: flex; gap: 2px; margin-left: auto; overflow-x: auto; scrollbar-width: none; max-width: 100%; }
+  .site-nav::-webkit-scrollbar { display: none; }
+  .site-nav a { text-decoration: none; color: #0B4F9C; font-weight: 600; font-size: .85rem; padding: 7px 12px; border-radius: 999px; white-space: nowrap; }
+  .site-nav a:hover { background: rgba(11,79,156,.09); }
+  .site-nav a.here { background: rgba(34,40,49,.10); color: #222831; font-weight: 700; }
+  .cart-btn { position: relative; border: 0; background: #0B4F9C; color: #fff; font-weight: 700; font-size: .85rem; font-family: inherit;
+    padding: 9px 16px; border-radius: 999px; cursor: pointer; display: flex; align-items: center; gap: 7px; }
+  .cart-btn:hover { background: #222831; }
+  .cart-btn svg { width: 18px; height: 18px; }
+  .cart-count { background: #22C55E; color: #222831; border-radius: 999px; min-width: 20px; height: 20px; font-size: 11px; font-weight: 800;
+    display: inline-flex; align-items: center; justify-content: center; padding: 0 5px; }
+  @media (max-width: 700px) {
+    .site-header-in { gap: 8px; }
+    .site-nav { order: 3; width: 100%; margin-left: 0; }
+    .cart-btn { margin-left: auto; }
+  }
+
+  /* ---------- card buttons ---------- */
+  .card-actions { margin-top: auto; display: flex; flex-direction: column; gap: 5px; }
+  .card-actions .btn { margin-top: 0; }
+  .add-btn { border: 0; cursor: pointer; font-family: inherit; background: #0B4F9C; color: #fff; font-weight: 700; font-size: 11.5px;
+    padding: 8px 6px; border-radius: 50px; }
+  .add-btn:hover { background: #222831; }
+  .add-btn.added { background: #222831; }
+  .btn.ask { background: #fff; color: #15803D; border: 1.5px solid #22C55E; padding: 6.5px 6px; }
+  .btn.ask:hover { background: #22C55E; color: #222831; }
+
+  /* ---------- cart drawer ---------- */
+  .cart-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 1000; }
+  .cart-overlay.open { display: block; }
+  .cart-panel { position: fixed; top: 0; right: -440px; width: 420px; max-width: 100%; height: 100%; background: #fff; z-index: 1010;
+    display: flex; flex-direction: column; box-shadow: -6px 0 26px rgba(0,0,0,.18); transition: right .3s ease; }
+  .cart-panel.open { right: 0; }
+  .cart-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 18px; border-bottom: 1px solid #e5eaf2; }
+  .cart-head h2 { font-size: 1.15rem; color: #0B4F9C; }
+  .cart-close { border: 0; background: transparent; font-size: 28px; line-height: 1; cursor: pointer; color: #55556b; }
+  .cart-items { flex: 1; overflow-y: auto; padding: 12px 18px; }
+  .cart-empty { text-align: center; color: #55556b; font-size: 14px; line-height: 1.6; padding: 40px 10px; }
+  .cart-row { display: flex; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid #eef2f8; }
+  .cart-row img { width: 54px; height: 54px; border-radius: 8px; object-fit: cover; background: #eef3fb; flex-shrink: 0; }
+  .cart-row .info { flex: 1; min-width: 0; }
+  .cart-row .info b { display: block; font-size: 13px; color: #0B4F9C; line-height: 1.25; }
+  .cart-row .info span { font-size: 11px; color: #15803D; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+  .qty { display: flex; align-items: center; gap: 6px; }
+  .qty button { width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid #d3dcec; background: #fff; cursor: pointer; font-size: 15px; font-weight: 700; color: #222831; }
+  .qty button:hover { border-color: #0B4F9C; }
+  .qty span { min-width: 18px; text-align: center; font-weight: 700; font-size: 13px; }
+  .rm { border: 0; background: transparent; color: #b42318; cursor: pointer; font-size: 12px; font-weight: 700; font-family: inherit; }
+  .cart-foot { padding: 14px 18px 18px; border-top: 1px solid #e5eaf2; background: #f9fbfe; }
+  .cart-foot label { display: block; font-size: 12px; font-weight: 700; color: #222831; margin-bottom: 6px; }
+  .cart-foot textarea { width: 100%; border: 1.5px solid #d3dcec; border-radius: 12px; padding: 10px 12px; font-family: inherit; font-size: 14px; resize: vertical; outline: none; }
+  .cart-foot textarea:focus { border-color: #0B4F9C; }
+  .send-btn { width: 100%; margin-top: 10px; border: 0; cursor: pointer; font-family: inherit; background: #22C55E; color: #222831; font-weight: 800; font-size: 14px; padding: 13px; border-radius: 50px; }
+  .send-btn:hover { background: #222831; color: #fff; }
+  .send-btn:disabled { opacity: .5; cursor: not-allowed; }
+  .clear-btn { width: 100%; margin-top: 8px; border: 0; background: transparent; color: #55556b; font-size: 12px; cursor: pointer; font-family: inherit; text-decoration: underline; }
+  .cart-hint { font-size: 11px; color: #55556b; margin-top: 8px; text-align: center; line-height: 1.4; }
+
+  .toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(30px); background: #222831; color: #fff; padding: 10px 18px;
+    border-radius: 999px; font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none; transition: all .3s ease; z-index: 1100; }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* ---------- footer ---------- */
+  .site-footer { background: #222831; color: #cfd6e3; margin-top: 50px; padding: 36px 18px 18px; }
+  .footer-in { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 28px; }
+  .site-footer h4 { color: #fff; font-size: .95rem; margin-bottom: 10px; }
+  .site-footer p, .site-footer li { font-size: 13px; line-height: 1.7; }
+  .site-footer ul { list-style: none; }
+  .site-footer a { color: #cfd6e3; text-decoration: none; }
+  .site-footer a:hover { color: #22C55E; }
+  .footer-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .footer-brand img { width: 42px; height: 42px; border-radius: 8px; object-fit: cover; }
+  .footer-brand b { color: #fff; font-size: 1rem; }
+  .footer-bottom { max-width: 1180px; margin: 26px auto 0; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.12);
+    text-align: center; font-size: 12px; line-height: 1.8; color: #9aa6ba; }
+  @media (max-width: 700px) { .footer-in { grid-template-columns: 1fr; gap: 20px; } }
 </style>
 </head>
 <body class="page-store">
 
-<div class="top-bar">
-  <a href="index.html" class="back-link" onclick="history.back(); return false;">&larr; Back</a>
-</div>
+<header class="site-header">
+  <div class="site-header-in">
+    <a href="index.html" class="brand">
+      <img src="images/Logo/MB Logo without name.png" alt="IUEX Globe.Net Logo">
+      <span><b>IUEX Globe.Net</b><small>Shaping the Future Through Technology</small></span>
+    </a>
+    <nav class="site-nav">
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="courses.html">Academy</a>
+      <a href="store.html" class="here">Store</a>
+      <a href="game.html">Game</a>
+      <a href="community.html">Community</a>
+    </nav>
+    <button type="button" class="cart-btn" id="cartOpen" aria-label="Open your cart">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      Cart <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
 
 <div class="wrap">
 
   <div class="page-head">
     <span class="badge">GADGETS STORE</span>
     <h1>Laptops, phones, printers &amp; more</h1>
-    <p>Search for any gadget. Tap WhatsApp on a product to ask for the price and availability.</p>
+    <p>Search for any gadget. Tap <b>Add to Cart</b> on the ones you like, then send us one WhatsApp inquiry for all of them.</p>
   </div>
 
   <div class="search-box">
@@ -113,6 +214,59 @@
 
   <div class="grid" id="grid"></div>
 </div>
+
+<!-- ===================== CART DRAWER ===================== -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-panel" id="cartPanel" aria-hidden="true">
+  <div class="cart-head">
+    <h2>Your Cart</h2>
+    <button type="button" class="cart-close" id="cartClose" aria-label="Close cart">&times;</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-foot">
+    <label for="cartNote">Your question about these gadgets (optional)</label>
+    <textarea id="cartNote" rows="3" placeholder="e.g. Are they available? What is the price for all of them?"></textarea>
+    <button type="button" class="send-btn" id="cartSend">Send Inquiry on WhatsApp</button>
+    <button type="button" class="clear-btn" id="cartClear">Clear cart</button>
+    <p class="cart-hint">Your gadgets will be listed one by one in the WhatsApp message, with space for you to type more. You must be signed in to send it.</p>
+  </div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="site-footer">
+  <div class="footer-in">
+    <div>
+      <div class="footer-brand">
+        <img src="images/Logo/MB logo with bg2.jpeg" alt="IUEX Globe.Net Logo">
+        <b>IUEX Globe.Net</b>
+      </div>
+      <p>A technology company and coding education platform. Quality laptops and smartphones, graphic design, apps and tech training.</p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="courses.html">Academy</a></li>
+        <li><a href="terms.html">Terms</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p>Enugu State, Nigeria</p>
+      <p>Email: info@iuexglobe.net</p>
+      <p>Phone: +234 901 504 5558</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>Founder: Emmanuel Uchenna IFeanyichukwu</div>
+    <div>&copy; 2026 IUEX Globe.Net. All rights reserved.</div>
+    <div>Powered by IUEX Globe.Net</div>
+  </div>
+</footer>
 
 <script>
 /* =====================================================================
@@ -186,19 +340,26 @@ function specHtml(line) {
   return "<li>" + esc(line) + "</li>";
 }
 
+function keyOf(p) { return p.name + "|" + p.img; }
+
 function card(p) {
   p.name = p.name || p.cat;
   var msg = encodeURIComponent("Hello IUEX Globe.Net, I'm interested in " + p.name + ".");
   return '<article class="card">' +
-    '<div class="card-img"><img src="' + encodeURI(p.img.indexOf("/") > -1 ? p.img : IMG_FOLDER + p.img) + '" alt="' + esc(p.name) + '" loading="lazy" onerror="imgFix(this)"></div>' +
+    '<div class="card-img"><img src="' + encodeURI(imgPath(p)) + '" alt="' + esc(p.name) + '" loading="lazy" onerror="imgFix(this)"></div>' +
     '<div class="card-body">' +
       '<span class="cat">' + esc(p.cat) + '</span>' +
       '<h2>' + esc(p.name) + '</h2>' +
       '<span class="price">' + esc(p.price) + '</span>' +
       '<ul class="specs">' + (p.specs || []).map(specHtml).join("") + '</ul>' +
-      '<a class="btn" target="_blank" rel="noopener" href="https://wa.me/' + PHONE + '?text=' + msg + '">Inquire on WhatsApp</a>' +
+      '<div class="card-actions">' +
+        '<button type="button" class="add-btn" data-key="' + esc(keyOf(p)) + '">Add to Cart</button>' +
+        '<a class="btn ask" target="_blank" rel="noopener" href="https://wa.me/' + PHONE + '?text=' + msg + '">Inquire on WhatsApp</a>' +
+      '</div>' +
     '</div></article>';
 }
+
+function imgPath(p) { return p.img.indexOf("/") > -1 ? p.img : IMG_FOLDER + p.img; }
 
 function render() {
   var term = q.value.trim().toLowerCase();
@@ -258,17 +419,131 @@ function imgFix(img) {
 
 
 /* ---- Sign-in gate: guests cannot open WhatsApp from this page ---- */
+function isLoggedIn() {
+  try { return localStorage.getItem("isLoggedIn") === "true"; } catch (err) { return false; }
+}
+function sendGuestToSignup(what) {
+  try { localStorage.setItem("redirectAfterAuth", location.pathname.split("/").pop() || "store.html"); } catch (err) {}
+  alert("Please sign up or sign in first, then you can " + what + ".");
+  window.location.href = "signup.html";
+}
 document.addEventListener("click", function (e) {
   var a = e.target.closest ? e.target.closest('a[href^="https://wa.me"]') : null;
   if (!a) return;
-  var loggedIn = false;
-  try { loggedIn = localStorage.getItem("isLoggedIn") === "true"; } catch (err) {}
-  if (loggedIn) return;
+  if (isLoggedIn()) return;
   e.preventDefault();
-  try { localStorage.setItem("redirectAfterAuth", location.pathname.split("/").pop() || "index.html"); } catch (err) {}
-  alert("Please sign up or sign in first, then you can message us on WhatsApp.");
-  window.location.href = "signup.html";
+  sendGuestToSignup("message us on WhatsApp");
 });
+
+/* =====================================================================
+   CART  (saved automatically in this browser, so it is still there if
+   the visitor leaves to sign in and comes back)
+   ===================================================================== */
+var CART_KEY = "iuexCart";
+var cart = [];
+try { cart = JSON.parse(localStorage.getItem(CART_KEY) || "[]") || []; } catch (err) { cart = []; }
+
+function saveCart() { try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (err) {} }
+function findProduct(key) { return PRODUCTS.filter(function (p) { return keyOf(p) === key; })[0]; }
+function cartTotal() { return cart.reduce(function (n, i) { return n + i.qty; }, 0); }
+
+var toastEl = document.getElementById("toast");
+var toastTimer = null;
+function toast(text) {
+  toastEl.textContent = text;
+  toastEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 1800);
+}
+
+function addToCart(key) {
+  var p = findProduct(key);
+  if (!p) return;
+  var item = cart.filter(function (i) { return i.key === key; })[0];
+  if (item) { item.qty += 1; } else { cart.push({ key: key, name: p.name, cat: p.cat, img: imgPath(p), qty: 1 }); }
+  saveCart();
+  renderCart();
+  toast(p.name + " added to your cart");
+}
+
+function changeQty(key, delta) {
+  cart.forEach(function (i) { if (i.key === key) i.qty += delta; });
+  cart = cart.filter(function (i) { return i.qty > 0; });
+  saveCart();
+  renderCart();
+}
+
+function removeItem(key) {
+  cart = cart.filter(function (i) { return i.key !== key; });
+  saveCart();
+  renderCart();
+}
+
+function renderCart() {
+  document.getElementById("cartCount").textContent = cartTotal();
+  var box = document.getElementById("cartItems");
+  var sendBtn = document.getElementById("cartSend");
+  if (!cart.length) {
+    box.innerHTML = '<div class="cart-empty">Your cart is empty.<br>Tap <b>Add to Cart</b> on any gadget you like.</div>';
+    sendBtn.disabled = true;
+    return;
+  }
+  sendBtn.disabled = false;
+  box.innerHTML = cart.map(function (i) {
+    return '<div class="cart-row">' +
+      '<img src="' + encodeURI(i.img) + '" alt="" onerror="this.style.visibility=\'hidden\'">' +
+      '<div class="info"><b>' + esc(i.name) + '</b><span>' + esc(i.cat) + '</span><br>' +
+        '<button type="button" class="rm" data-rm="' + esc(i.key) + '">Remove</button></div>' +
+      '<div class="qty"><button type="button" data-minus="' + esc(i.key) + '">&minus;</button><span>' + i.qty +
+        '</span><button type="button" data-plus="' + esc(i.key) + '">+</button></div>' +
+    '</div>';
+  }).join("");
+}
+
+function buildInquiry() {
+  var lines = cart.map(function (i, n) { return (n + 1) + ". " + i.name + " (" + i.cat + ") x" + i.qty; });
+  var note = document.getElementById("cartNote").value.trim();
+  return "Hello IUEX Globe.Net, I would like to inquire about these gadgets:\n\n" +
+    lines.join("\n") + "\n\nMy question: " + note;
+}
+
+function sendInquiry() {
+  if (!cart.length) return;
+  if (!isLoggedIn()) { sendGuestToSignup("send your inquiry on WhatsApp (your cart will be waiting for you)"); return; }
+  var url = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(buildInquiry());
+  var w = window.open(url, "_blank", "noopener");
+  if (!w) window.location.href = url;
+}
+
+function openCart() {
+  document.getElementById("cartPanel").classList.add("open");
+  document.getElementById("cartOverlay").classList.add("open");
+  document.getElementById("cartPanel").setAttribute("aria-hidden", "false");
+}
+function closeCart() {
+  document.getElementById("cartPanel").classList.remove("open");
+  document.getElementById("cartOverlay").classList.remove("open");
+  document.getElementById("cartPanel").setAttribute("aria-hidden", "true");
+}
+
+grid.addEventListener("click", function (e) {
+  var b = e.target.closest ? e.target.closest(".add-btn") : null;
+  if (b) addToCart(b.getAttribute("data-key"));
+});
+document.getElementById("cartItems").addEventListener("click", function (e) {
+  var t = e.target;
+  if (t.getAttribute("data-plus")) changeQty(t.getAttribute("data-plus"), 1);
+  else if (t.getAttribute("data-minus")) changeQty(t.getAttribute("data-minus"), -1);
+  else if (t.getAttribute("data-rm")) removeItem(t.getAttribute("data-rm"));
+});
+document.getElementById("cartOpen").onclick = openCart;
+document.getElementById("cartClose").onclick = closeCart;
+document.getElementById("cartOverlay").onclick = closeCart;
+document.getElementById("cartSend").onclick = sendInquiry;
+document.getElementById("cartClear").onclick = function () { cart = []; saveCart(); renderCart(); };
+document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeCart(); });
+
+renderCart();
 
 q.addEventListener("input", render);
 buildChips();

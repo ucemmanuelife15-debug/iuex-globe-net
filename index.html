@@ -242,7 +242,7 @@
     </div>
         <div class="hero-chips">
             <a href="store.html">Gadgets Store</a>
-            <a href="https://wa.me/2349015045558?text=Hello%20IUEX%20Globe.Net%2C%20I%20would%20like%20to%20request%20a%20graphic%20design." target="_blank" rel="noopener" data-design-link>Graphic Design</a>
+            <a href="https://wa.me/2349015045558?text=Hello%20IUEX%20Globe.Net%2C%20I%20would%20like%20to%20request%20a%20graphic%20design." target="_blank" rel="noopener" data-design-link onclick="return gateClick(event, this)">Graphic Design</a>
             <a href="products.html">Apps</a>
             <a href="courses.html">Tech Academy</a>
         </div>
@@ -344,7 +344,7 @@
             </div>
             <h3>For Your Professional Graphics</h3>
             <p>Logos, flyers, brand kits and social media designs, made in-house by our own team. Message us to book your design.</p>
-            <a href="https://wa.me/2349015045558?text=Hello%20IUEX%20Globe.Net%2C%20I%20would%20like%20to%20request%20a%20graphic%20design." class="learn-btn btn-green" target="_blank" rel="noopener" data-design-link>Graphic Design</a>
+            <a href="https://wa.me/2349015045558?text=Hello%20IUEX%20Globe.Net%2C%20I%20would%20like%20to%20request%20a%20graphic%20design." class="learn-btn btn-green" target="_blank" rel="noopener" data-design-link onclick="return gateClick(event, this)">Graphic Design</a>
         </div>
 
     </div>
@@ -439,6 +439,8 @@
     </div>
     <div class="services-grid">
 
+    <!-- GROUP 1: four services shown together as a 2 x 2 table -->
+    <div class="service-group">
         <div class="service-card">
             <img src="images/Services/software-development.jpg" alt="Software Development" loading="lazy" onerror="this.onerror=null;this.src='images/Icons/Sft Dev.png';this.classList.add('is-icon')">
             <h3>Software Development</h3>
@@ -462,7 +464,10 @@
             <h3>Cloud Development</h3>
             <p>Cloud-native application development and scalable deployment solutions.</p>
         </div>
+    </div>
 
+    <!-- GROUP 2: four services shown together as a 2 x 2 table -->
+    <div class="service-group">
         <div class="service-card">
             <img src="images/Services/cloud-computing.jpg" alt="Cloud Computing" loading="lazy" onerror="this.onerror=null;this.src='images/Icons/Cl com.png';this.classList.add('is-icon')">
             <h3>Cloud Computing</h3>
@@ -486,7 +491,10 @@
             <h3>Data Transformation</h3>
             <p>Transforming raw data into valuable insights for smarter business decisions.</p>
         </div>
+    </div>
 
+    <!-- GROUP 3: four services shown together as a 2 x 2 table -->
+    <div class="service-group">
         <div class="service-card">
             <img src="images/Services/machine-learning.jpg" alt="Machine Learning" loading="lazy" onerror="this.onerror=null;this.src='images/Icons/M L.png';this.classList.add('is-icon')">
             <h3>Machine Learning</h3>
@@ -494,7 +502,7 @@
         </div>
 
         <div class="service-card">
-            <img src="images/Services/N IT.jpg" alt="Networking" loading="lazy" onerror="this.onerror=null;this.src='images/Icons/Networking.png';this.classList.add('is-icon')">
+            <img src="images/Services/networking.jpg" alt="Networking" loading="lazy" onerror="this.onerror=null;this.src='images/Icons/Networking.png';this.classList.add('is-icon')">
             <h3>Networking</h3>
             <p>Reliable network design, configuration, monitoring, and connectivity solutions.</p>
         </div>
@@ -510,6 +518,7 @@
             <h3>Coding Courses</h3>
             <p>Practical coding classes in web development, mobile app development, AI, machine learning, cloud computing, cybersecurity, and modern software engineering.</p>
         </div>
+    </div>
 
     </div>
 

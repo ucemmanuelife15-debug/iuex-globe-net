@@ -263,6 +263,8 @@
       var btnColour = (s.type === "gadget") ? " btn-dark" : (s.type === "design") ? " btn-green" : "";
       var btn = makeLink("primary-btn slide-btn" + btnColour, link);
       btn.textContent = s.button || t.button;
+      // guests must sign up first (same gate as every other button)
+      if (s.type === "design") btn.setAttribute("onclick", "return gateClick(event, this)");
       body.appendChild(btn);
 
       slide.appendChild(body);
